@@ -23,3 +23,8 @@ export function campaignPhoneHref() {
 export function campaignScrollProgress(distance, viewportHeight) {
   return Math.max(0, Math.min(1, distance / Math.max(1, viewportHeight)));
 }
+
+export function campaignScrollEase(progress) {
+  const t = campaignScrollProgress(progress, 1);
+  return t * t * t * (t * (t * 6 - 15) + 10);
+}

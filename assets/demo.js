@@ -1,12 +1,39 @@
-import { campaignScrollProgress } from "./campaign-config.js?v=mxfi33o7";
+import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js?v=mxfin04z";
 
 (() => {
     const root = document.querySelector(".campaign");
     const hero = root?.querySelector(".campaign-hero");
     if (!root || !hero) return;
+    const link = root.querySelector(".campaign-explore");
+    const services = root.querySelector("#campaign-services");
     const media = window.matchMedia("(prefers-reduced-motion: no-preference)");
     let frame = 0;
+    let travelFrame = 0;
+    let viewportWidth = window.innerWidth;
     let enabled = false;
+    const stopTravel = () => {
+      window.cancelAnimationFrame(travelFrame);
+      travelFrame = 0;
+    };
+    const travel = (event) => {
+      if (!media.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      stopTravel();
+      const start = window.scrollY;
+      const distance = services.getBoundingClientRect().top;
+      const started = performance.now();
+      const step = (now) => {
+        const progress = Math.min(1, (now - started) / 1600);
+        window.scrollTo({ top: start + distance * campaignScrollEase(progress), behavior: "instant" });
+        if (progress < 1) travelFrame = window.requestAnimationFrame(step);
+        else {
+          travelFrame = 0;
+          window.history.pushState(null, "", link.hash);
+          services.focus({ preventScroll: true });
+        }
+      };
+      travelFrame = window.requestAnimationFrame(step);
+    };
     const update = () => {
       frame = 0;
       if (!enabled) return;
@@ -18,6 +45,8 @@ import { campaignScrollProgress } from "./campaign-config.js?v=mxfi33o7";
       if (enabled && !frame) frame = window.requestAnimationFrame(update);
     };
     const sync = () => {
+      if (!media.matches || viewportWidth !== window.innerWidth) stopTravel();
+      viewportWidth = window.innerWidth;
       enabled = media.matches && hero.offsetHeight <= window.innerHeight + 1;
       root.classList.toggle("campaign-motion", enabled);
       if (enabled) schedule();
@@ -28,12 +57,21 @@ import { campaignScrollProgress } from "./campaign-config.js?v=mxfi33o7";
     };
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", sync);
+    link.addEventListener("click", travel);
+    window.addEventListener("wheel", stopTravel, { passive: true });
+    window.addEventListener("touchstart", stopTravel, { passive: true });
+    window.addEventListener("keydown", stopTravel);
     media.addEventListener("change", sync);
     sync();
     return () => {
       window.cancelAnimationFrame(frame);
+      stopTravel();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", sync);
+      link.removeEventListener("click", travel);
+      window.removeEventListener("wheel", stopTravel);
+      window.removeEventListener("touchstart", stopTravel);
+      window.removeEventListener("keydown", stopTravel);
       media.removeEventListener("change", sync);
       root.classList.remove("campaign-motion");
       root.style.removeProperty("--campaign-progress");

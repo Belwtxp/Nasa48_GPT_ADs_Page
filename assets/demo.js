@@ -1,4 +1,4 @@
-import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js?v=mxfiv5st";
+import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js?v=mxfjefpn";
 
 (() => {
     const root = document.querySelector(".campaign");

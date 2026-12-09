@@ -1,4 +1,4 @@
-import { campaignScrollProgress } from "./campaign-config.js";
+import { campaignScrollProgress } from "./campaign-config.js?v=mxfi33o7";
 
 (() => {
     const root = document.querySelector(".campaign");
@@ -64,7 +64,7 @@ import { campaignScrollProgress } from "./campaign-config.js";
     };
     const toggle = () => {
       paused = !paused;
-      button.textContent = paused ? "เล่นภาพ" : "หยุดภาพ";
+      button.setAttribute("aria-label", paused ? "เล่นภาพบริการอัตโนมัติ" : "หยุดภาพบริการอัตโนมัติ");
       button.setAttribute("aria-pressed", String(paused));
       sync();
     };

@@ -6,7 +6,7 @@ assert.equal((html.match(/data-service=/g)||[]).length,4);
 assert.equal((html.match(/class="campaign-phone"/g)||[]).length,1);
 assert.ok(html.includes('href="https://www.nasaladphrao48.com/"'));
 assert.ok(!/googletagmanager|js\.wb\.in\.th|__next_f|tracking\.js/.test(html));
-for(const match of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g))assert.ok(fs.existsSync(decodeURIComponent(match[1])),match[1]);
+for(const match of html.matchAll(/(?:src|href)="(\.\/[^"#]+)"/g))assert.ok(fs.existsSync(decodeURIComponent(match[1].split("?")[0])),match[1]);
 const css=fs.readFileSync('assets/site.css','utf8');
 for(const match of css.matchAll(/url\((\.\/[^)]+)\)/g))assert.ok(fs.existsSync('assets/'+match[1]),match[1]);
 assert.ok(!fs.existsSync('.env'));

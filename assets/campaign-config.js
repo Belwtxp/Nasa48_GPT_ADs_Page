@@ -2,8 +2,9 @@
 export const CHATGPT_ADS = {
   path: "/chatgpt/",
   campaign: "chatgpt_services",
-  phone: "0123456789",
-  phoneReady: false
+  phone: "0873685800",
+  phoneDisplay: "087-368-5800",
+  phoneReady: true
 };
 
 export function campaignEvent(action, placement) {

@@ -1,4 +1,4 @@
-import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js?v=mxfjefpn";
+import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js?v=mxfmtclf";
 
 (() => {
     const root = document.querySelector(".campaign");
@@ -16,7 +16,7 @@ import { campaignScrollProgress, campaignScrollEase } from "./campaign-config.js
       travelFrame = 0;
     };
     const travel = (event) => {
-      if (!media.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.hash !== "#campaign-services" || !media.matches || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       stopTravel();
       const start = window.scrollY;
